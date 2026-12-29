@@ -1,56 +1,34 @@
-   class Orange:
+class Orange:
+    def __init__(self, variety, color, weight):
+        self.variety = variety
+        self.color = color
+        self.weight = weight
 
-    # Constructor to initialize Orange objects
-    def __init__(self, color, weight):
-        # TODO: Initialize color and weight
-        pass
-
-    # Method to display orange details
-    def display(self):
-        # TODO: Display orange color and weight
-        pass
-
+    def display_details(self):
+        print("Variety of Orange:",self.variety)
+        print("Colour of Orange:",self.color)
+        print("Weight of Orange in grams:",self.weight)
 
 class Basket:
+    def __init__(self, count):
+        self.count = count
 
-    # Constructor to initialize Basket objects
-    def __init__(self):
-        # TODO: Create an empty list to store oranges
-        pass
-
-    # Method to add an orange to the basket
     def add_orange(self, orange):
-        # TODO: Add orange to the list
-        pass
+        self.count += 1
+        print("Orange added to the basket.")
+        orange.display_details()
 
-        # TODO: Display orange added message
-
-    # Method to display basket contents
-    def display_basket(self):
-        # TODO: Display all oranges in the basket
-        pass
-
-    # Method to calculate total weight
-    def total_weight(self):
-        # TODO: Calculate and display total weight
-        pass
-
+    def show_status(self):
+        print("Oranges in Basket:",self.count)
 
 # Creating Orange objects
-orange1 = Orange("Red", 150)
-orange2 = Orange("Green", 120)
-orange3 = Orange("Orange", 180)
+o1 = Orange("Nagpur Kamala Orange","Orange",165)
+o2 = Orange("Mosambi Orange","Light Greenish Orange",180)
 
-# Creating a Basket object
-basket = Basket()
+# Creating Basket object
+b1 = Basket(0)
 
 # Interaction between objects
-basket.add_orange(orange1)
-basket.add_orange(orange2)
-basket.add_orange(orange3)
-
-# Displaying basket details
-basket.display_basket()
-
-# Calculating total weight
-basket.total_weight()
+b1.add_orange(o1)
+b1.add_orange(o2)
+b1.show_status()
